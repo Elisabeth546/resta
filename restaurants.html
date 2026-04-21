@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resta | Рестораны</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">Rest<span>A</span></a>
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="restaurants.html">Рестораны</a>
+            <a href="bookings.html">Мои брони</a>
+            <a href="profile.html">Профиль</a>
+            <a href="login.html">Войти</a>
+        </nav>
+    </header>
+
+    <main>
+        <div class="city-selector">
+            <label><i class="fas fa-city"></i> Ваш город:</label>
+            <select id="citySelect">
+                <option value="minsk">Минск</option>
+                <option value="gomel">Гомель</option>
+                <option value="brest">Брест</option>
+                <option value="vitebsk">Витебск</option>
+                <option value="grodno">Гродно</option>
+                <option value="mogilev">Могилёв</option>
+            </select>
+        </div>
+
+        <h1>Все рестораны</h1>
+        <div class="restaurants-grid" id="restaurantsGrid"></div>
+    </main>
+
+    <footer>
+        <p>© 2025 Resta — бронирование столиков</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

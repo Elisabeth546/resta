@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resta | Ресторан</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Дополнительные стили для детальной страницы */
+        .restaurant-hero {
+            position: relative;
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+            border-radius: 32px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .restaurant-hero::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 150px;
+            background: linear-gradient(to top, #071739, transparent);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 30px;
+            color: white;
+        }
+
+        .hero-overlay h1 {
+            color: white;
+            margin-bottom: 10px;
+            font-size: 42px;
+        }
+
+        .detail-section {
+            background: rgba(75, 99, 130, 0.1);
+            border-radius: 28px;
+            padding: 25px;
+            margin-bottom: 25px;
+        }
+
+        .detail-section h2 {
+            color: var(--color-gold-light);
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .info-card i {
+            font-size: 32px;
+            color: var(--color-gold-light);
+            margin-bottom: 10px;
+        }
+
+        .info-card h3 {
+            margin-bottom: 8px;
+            color: white;
+        }
+
+        .info-card p {
+            color: var(--color-secondary);
+        }
+
+        .info-card a {
+            color: var(--color-gold-light);
+            text-decoration: none;
+        }
+
+        .reviews-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .review-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 20px;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .review-author {
+            font-weight: bold;
+            color: var(--color-gold-light);
+        }
+
+        .review-stars {
+            color: var(--color-gold-light);
+        }
+
+        .review-text {
+            color: var(--color-secondary);
+            line-height: 1.6;
+        }
+
+        .add-review {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(166, 136, 104, 0.3);
+        }
+
+        .rating-input {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .star-rating {
+            display: flex;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .star-rating i {
+            font-size: 24px;
+            color: #555;
+            transition: 0.2s;
+        }
+
+        .star-rating i:hover,
+        .star-rating i.active {
+            color: var(--color-gold-light);
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: transparent;
+            border: 1px solid var(--color-gold-dark);
+            color: var(--color-gold-light);
+            padding: 10px 20px;
+            border-radius: 40px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            background: rgba(166, 136, 104, 0.2);
+        }
+
+        .booking-section {
+            margin-top: 25px;
+            text-align: center;
+        }
+
+        .btn-large {
+            padding: 15px 40px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">Rest<span>A</span></a>
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="restaurants.html">Рестораны</a>
+            <a href="bookings.html">Мои брони</a>
+            <a href="profile.html">Профиль</a>
+            <a href="login.html">Войти</a>
+        </nav>
+    </header>
+
+    <main>
+        <a href="javascript:history.back()" class="back-btn"><i class="fas fa-arrow-left"></i> Назад к ресторанам</a>
+        
+        <div id="restaurantDetailContent">
+            <div style="text-align: center; padding: 50px;">Загрузка...</div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2025 Resta — бронирование столиков в ресторанах Беларуси</p>
+        <p style="margin-top: 10px;">Email: resta@booking.by</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

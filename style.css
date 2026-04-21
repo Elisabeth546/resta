@@ -1,0 +1,302 @@
+/* ==========================================
+   ПОДКЛЮЧЕНИЕ ШРИФТОВ
+   ========================================== */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap');
+
+/* ==========================================
+   ЦВЕТОВАЯ ГАММА
+   ========================================== */
+:root {
+    --color-deep: #071739;
+    --color-primary: #4b6382;
+    --color-secondary: #a4b5c4;
+    --color-light: #cdd5db;
+    --color-gold-dark: #a68868;
+    --color-gold-light: #e3c39d;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--color-deep);
+    color: var(--color-light);
+    line-height: 1.5;
+}
+
+/* ЗАГОЛОВКИ */
+h1, h2, h3, h4, .logo, .restaurant-name {
+    font-family: 'Playfair Display', serif;
+}
+
+h1 {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--color-gold-light);
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 28px;
+    font-weight: 600;
+    color: var(--color-gold-light);
+    margin: 30px 0 20px;
+}
+
+/* ЛОГОТИП */
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--color-gold-light);
+    text-decoration: none;
+}
+
+.logo span {
+    color: var(--color-light);
+}
+
+/* ШАПКА */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background: rgba(7, 23, 57, 0.95);
+    border-bottom: 1px solid var(--color-gold-dark);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav a {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 500;
+    margin-left: 25px;
+    text-decoration: none;
+    color: var(--color-light);
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: var(--color-gold-light);
+}
+
+/* ОСНОВНОЙ КОНТЕЙНЕР */
+main {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    min-height: 70vh;
+}
+
+/* ВЫБОР ГОРОДА */
+.city-selector {
+    background: rgba(75, 99, 130, 0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 60px;
+    padding: 12px 24px;
+    margin-bottom: 30px;
+    display: inline-flex;
+    align-items: center;
+    gap: 15px;
+    border: 1px solid var(--color-gold-dark);
+}
+
+.city-selector label {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--color-gold-light);
+    font-weight: 500;
+}
+
+.city-selector select {
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--color-gold-dark);
+    padding: 8px 16px;
+    border-radius: 40px;
+    color: white;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* СЕТКА КАРТОЧЕК */
+.restaurants-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+/* КАРТОЧКА РЕСТОРАНА */
+.restaurant-card {
+    background: rgba(75, 99, 130, 0.15);
+    backdrop-filter: blur(8px);
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid rgba(166, 136, 104, 0.3);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.restaurant-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--color-gold-light);
+}
+
+.card-image {
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.rating-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: var(--color-gold-dark);
+    color: var(--color-deep);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.restaurant-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 10px;
+}
+
+.stars {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--color-gold-light);
+    margin-bottom: 10px;
+}
+
+.info-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 10px 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    color: var(--color-secondary);
+}
+
+.info-row i {
+    width: 20px;
+    color: var(--color-gold-dark);
+}
+
+/* КНОПКИ */
+.btn-book, .btn-primary, .btn-outline {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 600;
+}
+
+.btn-book {
+    width: 100%;
+    background: var(--color-gold-dark);
+    border: none;
+    padding: 12px;
+    border-radius: 40px;
+    font-size: 16px;
+    color: var(--color-deep);
+    cursor: pointer;
+    transition: 0.3s;
+    margin-top: 15px;
+}
+
+.btn-book:hover {
+    background: var(--color-gold-light);
+}
+
+.btn-primary {
+    background: var(--color-gold-dark);
+    border: none;
+    padding: 12px 30px;
+    border-radius: 40px;
+    font-size: 16px;
+    color: var(--color-deep);
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background: var(--color-gold-light);
+}
+
+/* ФОРМЫ */
+.form-container {
+    max-width: 450px;
+    margin: 0 auto;
+    background: rgba(75, 99, 130, 0.15);
+    padding: 30px;
+    border-radius: 28px;
+    border: 1px solid var(--color-gold-dark);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: var(--color-gold-light);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--color-secondary);
+    border-radius: 20px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: white;
+    font-size: 14px;
+}
+
+/* ФУТЕР */
+footer {
+    text-align: center;
+    padding: 30px;
+    margin-top: 50px;
+    border-top: 1px solid var(--color-gold-dark);
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 14px;
+    color: var(--color-secondary);
+}
+
+/* АДАПТИВ */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+    nav a {
+        margin: 0 10px;
+    }
+    .restaurants-grid {
+        grid-template-columns: 1fr;
+    }
+    h1 {
+        font-size: 28px;
+    }
+}

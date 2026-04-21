@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resta | Админ-панель</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #071739;
+            font-family: 'Georgia', 'Times New Roman', serif;
+            color: #cdd5db;
+        }
+        
+        .admin-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .admin-header {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            padding: 20px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .admin-header h1 {
+            color: #e3c39d;
+            font-size: 28px;
+        }
+        
+        .logout-btn {
+            background: transparent;
+            border: 1px solid #ff6b6b;
+            color: #ff6b6b;
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .logout-btn:hover {
+            background: rgba(255, 107, 107, 0.2);
+        }
+        
+        .admin-tabs {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+        
+        .admin-tab {
+            background: rgba(166, 136, 104, 0.2);
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            color: #cdd5db;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        .admin-tab.active {
+            background: #a68868;
+            color: #071739;
+        }
+        
+        .add-btn {
+            background: #a68868;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 40px;
+            font-weight: bold;
+            color: #071739;
+            cursor: pointer;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+        
+        .add-btn:hover {
+            background: #e3c39d;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: rgba(75, 99, 130, 0.15);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid rgba(166, 136, 104, 0.2);
+        }
+        
+        th {
+            background: rgba(166, 136, 104, 0.3);
+            color: #e3c39d;
+        }
+        
+        tr:hover {
+            background: rgba(166, 136, 104, 0.1);
+        }
+        
+        .action-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            margin: 0 5px;
+            font-size: 18px;
+        }
+        
+        .edit-btn { color: #4CAF50; }
+        .delete-btn { color: #ff6b6b; }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        
+        .stat-card {
+            background: rgba(75, 99, 130, 0.2);
+            border-radius: 20px;
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #e3c39d;
+        }
+        
+        /* Модальное окно */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: #071739;
+            border-radius: 28px;
+            padding: 30px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            border: 1px solid #a68868;
+        }
+        
+        .modal-content h2 {
+            color: #e3c39d;
+            margin-bottom: 20px;
+        }
+        
+        .form-row {
+            margin-bottom: 15px;
+        }
+        
+        .form-row label {
+            display: block;
+            margin-bottom: 5px;
+            color: #e3c39d;
+        }
+        
+        .form-row input, 
+        .form-row select, 
+        .form-row textarea {
+            width: 100%;
+            padding: 10px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid #a4b5c4;
+            border-radius: 20px;
+            color: white;
+            font-size: 14px;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+        
+        .btn-cancel {
+            background: transparent;
+            border: 1px solid #a68868;
+            color: #e3c39d;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+        }
+        
+        .btn-save {
+            background: #a68868;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            color: #071739;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(166, 136, 104, 0.3);
+            color: #a4b5c4;
+        }
+        
+        .error-message {
+            color: #ff6b6b;
+            text-align: center;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container" id="adminPanel" style="display: none;">
+        <div class="admin-header">
+            <h1><i class="fas fa-cog"></i> Админ-панель Resta</h1>
+            <button class="logout-btn" onclick="logout()"><i class="fas fa-sign-out-alt"></i> Выйти</button>
+        </div>
+        
+        <div class="stats-grid" id="statsGrid"></div>
+        
+        <div class="admin-tabs">
+            <button class="admin-tab active" data-city="minsk">Минск</button>
+            <button class="admin-tab" data-city="gomel">Гомель</button>
+            <button class="admin-tab" data-city="brest">Брест</button>
+            <button class="admin-tab" data-city="vitebsk">Витебск</button>
+            <button class="admin-tab" data-city="grodno">Гродно</button>
+            <button class="admin-tab" data-city="mogilev">Могилёв</button>
+        </div>
+        
+        <button class="add-btn" onclick="openAddModal()"><i class="fas fa-plus"></i> Добавить ресторан</button>
+        
+        <div style="overflow-x: auto;">
+            <table>
+                <thead>
+                    <tr><th>Название</th><th>Адрес</th><th>Кухня</th><th>Рейтинг</th><th>Действия</th>
+                </thead>
+                <tbody id="tableBody"></tbody>
+            </table>
+        </div>
+        
+        <footer>
+            <p>© 2025 Resta — Админ-панель управления ресторанами</p>
+        </footer>
+    </div>
+    
+    <div id="loginPanel" style="text-align: center; padding: 100px 20px;">
+        <div style="max-width: 400px; margin: 0 auto; background: rgba(75, 99, 130, 0.2); padding: 40px; border-radius: 28px; border: 1px solid #a68868;">
+            <i class="fas fa-lock" style="font-size: 64px; color: #e3c39d;"></i>
+            <h2 style="color: #e3c39d; margin: 20px 0;">Вход в админ-панель</h2>
+            <input type="password" id="passwordInput" placeholder="Введите пароль" style="width: 100%; padding: 12px; border-radius: 30px; background: rgba(255,255,255,0.1); border: 1px solid #a68868; color: white; margin-bottom: 20px;">
+            <button id="loginBtn" style="background: #a68868; border: none; padding: 12px 30px; border-radius: 30px; color: #071739; font-weight: bold; cursor: pointer;">Войти</button>
+            <div id="errorMsg" class="error-message"></div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // ПАРОЛЬ АДМИНКИ (ИЗМЕНИТЕ НА СВОЙ)
+        // ============================================
+        const ADMIN_PASSWORD = 'Shurpo2006';  // ← ИЗМЕНИТЕ ЭТОТ ПАРОЛЬ
+        
+        // ============================================
+        // ДАННЫЕ РЕСТОРАНОВ
+        // ============================================
+        let restaurantsData = {
+            minsk: [],
+            gomel: [],
+            brest: [],
+            vitebsk: [],
+            grodno: [],
+            mogilev: []
+        };
+        
+        let currentCity = 'minsk';
+        
+        // ============================================
+        // ПРОВЕРКА ПАРОЛЯ
+        // ============================================
+        function checkPassword() {
+            const savedAuth = localStorage.getItem('resta_admin_auth');
+            if (savedAuth === 'true') {
+                showAdminPanel();
+            }
+        }
+        
+        function login() {
+            const password = document.getElementById('passwordInput').value;
+            if (password === ADMIN_PASSWORD) {
+                localStorage.setItem('resta_admin_auth', 'true');
+                showAdminPanel();
+            } else {
+                document.getElementById('errorMsg').innerHTML = '❌ Неверный пароль! Попробуйте снова.';
+                document.getElementById('passwordInput').value = '';
+            }
+        }
+        
+        function logout() {
+            localStorage.removeItem('resta_admin_auth');
+            location.reload();
+        }
+        
+        function showAdminPanel() {
+            document.getElementById('loginPanel').style.display = 'none';
+            document.getElementById('adminPanel').style.display = 'block';
+            loadRestaurantsFromLocal();
+            renderAdminTable();
+            updateStats();
+        }
+        
+        // ============================================
+        // РАБОТА С РЕСТОРАНАМИ
+        // ============================================
+        function loadRestaurantsFromLocal() {
+            const saved = localStorage.getItem('restaurantsData');
+            if (saved) {
+                const parsed = JSON.parse(saved);
+                for (const city in parsed) {
+                    if (restaurantsData[city]) {
+                        restaurantsData[city] = parsed[city];
+                    }
+                }
+            }
+            
+            // Если данных нет, добавляем примеры
+            if (restaurantsData.minsk.length === 0) {
+                restaurantsData.minsk = [
+                    { id: 1, name: "La Scala", address: "ул. Карла Маркса, 12", cuisine: "Итальянская", weekdaysHours: "12:00-23:00", weekendHours: "11:00-00:00", rating: 4.8, image: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=500" },
+                    { id: 2, name: "Гранд Кафе", address: "пр. Независимости, 49", cuisine: "Европейская", weekdaysHours: "11:00-00:00", weekendHours: "10:00-01:00", rating: 4.7, image: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=500" }
+                ];
+                saveRestaurantsToLocal();
+            }
+        }
+        
+        function saveRestaurantsToLocal() {
+            localStorage.setItem('restaurantsData', JSON.stringify(restaurantsData));
+            // Обновляем основной сайт
+            if (window.opener || window.parent) {
+                localStorage.setItem('restaurantsDataUpdated', Date.now());
+            }
+        }
+        
+        function renderAdminTable() {
+            const restaurants = restaurantsData[currentCity] || [];
+            const tbody = document.getElementById('tableBody');
+            
+            if (restaurants.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" style="text-align: center;">Нет ресторанов. Добавьте первый!</td></tr>';
+                return;
+            }
+            
+            tbody.innerHTML = restaurants.map(rest => `
+                <tr>
+                    <td>${escapeHtml(rest.name)}</td>
+                    <td>${escapeHtml(rest.address)}</td>
+                    <td>${escapeHtml(rest.cuisine)}</td>
+                    <td>${rest.rating}</td>
+                    <td>
+                        <button class="action-btn edit-btn" onclick="editRestaurant(${rest.id})"><i class="fas fa-edit"></i></button>
+                        <button class="action-btn delete-btn" onclick="deleteRestaurant(${rest.id})"><i class="fas fa-trash"></i></button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+        
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/[&<>]/g, function(m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+        
+        function updateStats() {
+            const statsGrid = document.getElementById('statsGrid');
+            const cities = [
+                { name: 'Минск', key: 'minsk' },
+                { name: 'Гомель', key: 'gomel' },
+                { name: 'Брест', key: 'brest' },
+                { name: 'Витебск', key: 'vitebsk' },
+                { name: 'Гродно', key: 'grodno' },
+                { name: 'Могилёв', key: 'mogilev' }
+            ];
+            
+            statsGrid.innerHTML = cities.map(city => `
+                <div class="stat-card">
+                    <div class="stat-number">${restaurantsData[city.key].length}</div>
+                    <p>${city.name}</p>
+                </div>
+            `).join('');
+        }
+        
+        function openAddModal() {
+            document.getElementById('modalTitle').innerHTML = 'Добавить ресторан';
+            document.getElementById('editId').value = '';
+            document.getElementById('modalName').value = '';
+            document.getElementById('modalAddress').value = '';
+            document.getElementById('modalCuisine').value = '';
+            document.getElementById('modalWeekdays').value = '';
+            document.getElementById('modalWeekend').value = '';
+            document.getElementById('modalRating').value = '4.5';
+            document.getElementById('modalImage').value = '';
+            document.getElementById('modal').style.display = 'flex';
+        }
+        
+        function editRestaurant(id) {
+            const restaurant = restaurantsData[currentCity].find(r => r.id === id);
+            if (!restaurant) return;
+            
+            document.getElementById('modalTitle').innerHTML = 'Редактировать ресторан';
+            document.getElementById('editId').value = id;
+            document.getElementById('modalName').value = restaurant.name || '';
+            document.getElementById('modalAddress').value = restaurant.address || '';
+            document.getElementById('modalCuisine').value = restaurant.cuisine || '';
+            document.getElementById('modalWeekdays').value = restaurant.weekdaysHours || '';
+            document.getElementById('modalWeekend').value = restaurant.weekendHours || '';
+            document.getElementById('modalRating').value = restaurant.rating || '4.5';
+            document.getElementById('modalImage').value = restaurant.image || '';
+            document.getElementById('modal').style.display = 'flex';
+        }
+        
+        function deleteRestaurant(id) {
+            if (confirm('Удалить ресторан?')) {
+                restaurantsData[currentCity] = restaurantsData[currentCity].filter(r => r.id !== id);
+                saveRestaurantsToLocal();
+                renderAdminTable();
+                updateStats();
+                alert('✅ Ресторан удалён');
+            }
+        }
+        
+        function closeModal() {
+            document.getElementById('modal').style.display = 'none';
+        }
+        
+        function saveRestaurant() {
+            const editId = document.getElementById('editId').value;
+            const restaurant = {
+                id: editId ? parseInt(editId) : Date.now(),
+                name: document.getElementById('modalName').value,
+                address: document.getElementById('modalAddress').value,
+                cuisine: document.getElementById('modalCuisine').value,
+                weekdaysHours: document.getElementById('modalWeekdays').value,
+                weekendHours: document.getElementById('modalWeekend').value,
+                rating: parseFloat(document.getElementById('modalRating').value),
+                image: document.getElementById('modalImage').value || 'https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=500'
+            };
+            
+            if (!restaurant.name || !restaurant.address) {
+                alert('Заполните название и адрес!');
+                return;
+            }
+            
+            if (editId) {
+                const index = restaurantsData[currentCity].findIndex(r => r.id === parseInt(editId));
+                if (index !== -1) {
+                    restaurantsData[currentCity][index] = restaurant;
+                }
+            } else {
+                restaurantsData[currentCity].push(restaurant);
+            }
+            
+            saveRestaurantsToLocal();
+            renderAdminTable();
+            updateStats();
+            closeModal();
+            alert(editId ? '✅ Ресторан обновлён' : '✅ Ресторан добавлен');
+        }
+        
+        // ============================================
+        // НАСТРОЙКА СОБЫТИЙ
+        // ============================================
+        document.getElementById('loginBtn').addEventListener('click', login);
+        document.getElementById('passwordInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') login();
+        });
+        
+        document.querySelectorAll('.admin-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                currentCity = tab.dataset.city;
+                renderAdminTable();
+            });
+        });
+        
+        // Создаём модальное окно
+        const modalHtml = `
+            <div id="modal" class="modal">
+                <div class="modal-content">
+                    <h2 id="modalTitle">Добавить ресторан</h2>
+                    <input type="hidden" id="editId">
+                    <div class="form-row"><label>Название</label><input type="text" id="modalName" placeholder="Например: La Scala"></div>
+                    <div class="form-row"><label>Адрес</label><input type="text" id="modalAddress" placeholder="ул. Карла Маркса, 12"></div>
+                    <div class="form-row"><label>Кухня</label><input type="text" id="modalCuisine" placeholder="Итальянская"></div>
+                    <div class="form-row"><label>Часы работы (будни)</label><input type="text" id="modalWeekdays" placeholder="12:00 - 23:00"></div>
+                    <div class="form-row"><label>Часы работы (выходные)</label><input type="text" id="modalWeekend" placeholder="11:00 - 00:00"></div>
+                    <div class="form-row"><label>Рейтинг (1-5)</label><input type="number" id="modalRating" step="0.1" min="1" max="5" value="4.5"></div>
+                    <div class="form-row"><label>Ссылка на фото</label><input type="text" id="modalImage" placeholder="https://..."></div>
+                    <div class="modal-buttons">
+                        <button class="btn-cancel" onclick="closeModal()">Отмена</button>
+                        <button class="btn-save" onclick="saveRestaurant()">Сохранить</button>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        document.body.insertAdjacentHTML('beforeend', modalHtml);
+        
+        // Запуск
+        checkPassword();
+    </script>
+</body>
+</html>

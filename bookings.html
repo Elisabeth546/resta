@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resta | Мои бронирования</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .booking-item {
+            background: rgba(75, 99, 130, 0.15);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-left: 4px solid var(--color-gold-dark);
+            transition: 0.3s;
+        }
+
+        .booking-item:hover {
+            background: rgba(75, 99, 130, 0.25);
+        }
+
+        .booking-info h3 {
+            color: var(--color-gold-light);
+            margin-bottom: 8px;
+        }
+
+        .booking-info p {
+            margin: 5px 0;
+            color: var(--color-secondary);
+            font-size: 14px;
+        }
+
+        .booking-status {
+            display: inline-block;
+            background: rgba(166, 136, 104, 0.2);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: var(--color-gold-light);
+        }
+
+        .btn-cancel {
+            background: transparent;
+            border: 1px solid #ff6b6b;
+            color: #ff6b6b;
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-cancel:hover {
+            background: rgba(255, 107, 107, 0.2);
+        }
+
+        .empty-bookings {
+            text-align: center;
+            padding: 60px;
+            background: rgba(75, 99, 130, 0.1);
+            border-radius: 28px;
+        }
+
+        .empty-bookings i {
+            font-size: 64px;
+            color: var(--color-gold-dark);
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="index.html" class="logo">Rest<span>A</span></a>
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="restaurants.html">Рестораны</a>
+            <a href="bookings.html">Мои брони</a>
+            <a href="profile.html">Профиль</a>
+            <a href="login.html">Войти</a>
+        </nav>
+    </header>
+
+    <main>
+        <h1><i class="fas fa-bookmark"></i> Мои бронирования</h1>
+        <div id="bookingsList">
+            <div style="text-align: center; padding: 50px;">Загрузка...</div>
+        </div>
+    </main>
+
+    <footer>
+        <p>© 2025 Resta — бронирование столиков в ресторанах Беларуси</p>
+        <p style="margin-top: 10px;">Email: resta@booking.by</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
