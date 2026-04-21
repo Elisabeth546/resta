@@ -18,4 +18,4 @@
 - Секретный вход: 5 кликов по логотипу
 
 ## Ссылка
-https://ваш-логин.github.io/resta/
+https://Elisabeth546.github.io/resta/
